@@ -5,7 +5,10 @@ const jwt = require('jsonwebtoken');
 const verifyToken = (req, res, next) => {
 
     // Header se token lena
-    const token = req.headers.authorization;
+    const authHeader = req.headers.authorization;
+    const token = authHeader && authHeader.startsWith('Bearer ')
+        ? authHeader.split(' ')[1]
+        : authHeader;
 
     // Token check
     if (!token) {
@@ -20,7 +23,7 @@ const verifyToken = (req, res, next) => {
         // Token verify
         const verified = jwt.verify(
             token,
-            process.env.JWT_SECRET
+            process.env.JWT_SECRET || 'mySecretKey'
         );
 
         // User data request me save

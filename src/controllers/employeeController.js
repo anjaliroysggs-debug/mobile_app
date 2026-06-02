@@ -135,7 +135,7 @@ const loginEmployee = (req, res) => {
                 id: employee.id,
                 email: employee.email
             },
-            'mySecretKey',
+            process.env.JWT_SECRET || 'mySecretKey',
             {
                 expiresIn: '1d'
             }

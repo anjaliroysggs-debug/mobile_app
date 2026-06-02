@@ -11,10 +11,6 @@ const {
 } = require('../controllers/employeeController');
 
 
-// Import authentication middleware
-const verifyToken = require('../middleware/authMiddleware');
-
-
 // Register API
 router.post('/register', registerEmployee);
 
@@ -23,8 +19,8 @@ router.post('/register', registerEmployee);
 router.post('/login', loginEmployee);
 
 
-// Protected GET API
-router.get('/', verifyToken, getAllEmployees);
+// Get All Employees API
+router.get('/', getAllEmployees);
 
 
 // Delete API
